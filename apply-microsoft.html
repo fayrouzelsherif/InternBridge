@@ -32,12 +32,7 @@
         <section class="company-info">
 
             <div class="microsoft-logo">
-                <div class="microsoft-grid">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </div>
+                <img src="microsoft-logo.svg" class="microsoft-img" alt="Microsoft">
             </div>
 
             <div class="company-text">
@@ -45,20 +40,12 @@
                 <p>Software Engineering Intern</p>
             </div>
             <!-- Company Location -->
-<div class="location-section">
-
-    <p id="locationStatus">Loading company location...</p>
-
-    <div id="companyMap"></div>
-
-    
-<div id="companyMap"></div>
-
-<a id="directionsLink" href="#" target="_blank" rel="noopener noreferrer">
-    Get Directions
-</a>
-
-</div>
+            <div class="location-section">
+                <p id="locationStatus">Loading company location...</p>
+                <div id="companyMap"></div>
+                <a id="directionsLink" class="directions-link" href="#" target="_blank" rel="noopener noreferrer">Get Directions</a>
+                <small class="map-credit">Map data © OpenStreetMap contributors</small>
+            </div>
 
         </section>
 
@@ -145,7 +132,10 @@
 
     </div>
 
+    <script src="location.js"></script>
     <script>
+        initCompanyLocation("Microsoft Egypt office Cairo Egypt", "Microsoft Egypt");
+
         const form = document.getElementById("applicationForm");
 
         form.addEventListener("submit", function(event) {

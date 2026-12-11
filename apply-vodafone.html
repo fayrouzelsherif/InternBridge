@@ -15,216 +15,136 @@
 
 <body>
 
-<div class="mobile-container">
+    <div class="mobile-container">
 
-    <!-- Back Button -->
-    <a href="internship-details-vodafone.html" class="back-button">←</a>
+        <!-- Back Button -->
+        <a href="internship-details-vodafone.html" class="back-button">←</a>
 
-    <!-- Header -->
-    <header class="header">
-        <h1>Intern Bridge</h1>
-    </header>
+        <!-- Header -->
+        <header class="header">
+            <h1>InternBridge</h1>
+        </header>
 
-    <!-- Page Title -->
-    <h2 class="page-title">apply for internship</h2>
+        <!-- Page Title -->
+        <h2 class="page-title">Apply for Internship</h2>
 
-    <!-- Company Card -->
-    <section class="company-card">
+        <!-- Company Information -->
+        <section class="company-info">
 
-        <div class="company-main">
-
-            <div class="vodafone-logo">
-                <div class="vodafone-symbol"></div>
+            <div class="vodafone-logo-box">
+                <img src="vodafone-logo.svg" class="vodafone-img" alt="Vodafone">
             </div>
 
             <div class="company-text">
                 <h3>Vodafone Egypt</h3>
                 <p>Data Analyst Intern</p>
             </div>
+            <!-- Company Location -->
+            <div class="location-section">
+                <p id="locationStatus">Loading company location...</p>
+                <div id="companyMap"></div>
+                <a id="directionsLink" class="directions-link" href="#" target="_blank" rel="noopener noreferrer">Get Directions</a>
+                <small class="map-credit">Map data © OpenStreetMap contributors</small>
+            </div>
 
-        </div>
+        </section>
 
-        <div class="info-grid">
-<button type="button" class="info-item location-item"
-        id="showCompanyLocation">
+        <!-- Internship Information -->
+        <section class="info-grid">
 
-    <span class="info-icon">♧</span>
-    <strong>Cairo, Egypt</strong>
+            <div class="info-item">
+                <span class="info-icon">♧</span>
+                <p>Location</p>
+                <strong>Cairo</strong>
+            </div>
 
-</button>
             <div class="info-item">
                 <span class="info-icon">▣</span>
+                <p>Duration</p>
                 <strong>3 Months</strong>
             </div>
 
             <div class="info-item">
-                <span class="info-icon">✉</span>
+                <span class="info-icon">♙</span>
+                <p>Job Type</p>
                 <strong>Internship</strong>
             </div>
 
             <div class="info-item">
                 <span class="info-icon">▣</span>
-                <strong>Deadline<br>See posting</strong>
+                <p>Deadline</p>
+                <strong>See posting</strong>
             </div>
 
-        </div>
-        <div id="companyLocationResult"
-     class="company-location-result"
-     hidden>
+        </section>
 
-    <p id="locationStatus">Loading location...</p>
+        <!-- Application Form -->
+        <form class="application-form" id="applicationForm">
 
-    <div id="companyMap"></div>
+            <h3 class="section-title">Your Application</h3>
 
-    <a id="directionsLink" href="#" target="_blank">
-        Get Directions
-    </a>
-
-    <small>Map data © OpenStreetMap contributors</small>
-
-</div>
-
-    </section>
-
-    <!-- Your Application -->
-    <main class="application-content">
-
-        <h3 class="application-title">Your Application</h3>
-
-        <!-- Information Message -->
-        <div class="info-message">
-            <span class="message-icon">ⓘ</span>
-
-            <p>
-                Make a great first impression. Upload your CV
-                and add a short cover letter.
-            </p>
-        </div>
-
-        <form id="applicationForm">
-
-            <!-- Upload CV -->
+            <!-- CV Upload -->
             <div class="form-group">
 
-                <label for="cvUpload">Upload CV *</label>
+                <label for="cvUpload">
+                    <span class="field-icon">♧</span>
+                    Upload CV
+                </label>
 
                 <div class="upload-box">
 
                     <input
                         type="file"
                         id="cvUpload"
-                        accept=".pdf,application/pdf"
+                        accept=".pdf,.doc,.docx"
                         required
                     >
 
-                    <div class="upload-content">
-                        <span class="upload-icon">♧</span>
-
-                        <strong>Tap to upload your CV</strong>
-
-                        <small>PDF only - Maximum 5 MB</small>
-
-                        <span id="fileName"></span>
-                    </div>
+                    <span class="upload-text">
+                        Choose your CV (PDF or Word)
+                    </span>
 
                 </div>
 
             </div>
 
             <!-- Cover Letter -->
-            <div class="form-group cover-group">
+            <div class="form-group cover-letter-group">
 
                 <label for="coverLetter">
-                    Cover Letter <span>(Optional)</span>
+                    Cover Letter
                 </label>
 
                 <textarea
                     id="coverLetter"
-                    maxlength="500"
-                    placeholder="Tell Vodafone why you're a great fit..."
+                    placeholder="Write your cover letter here..."
+                    required
                 ></textarea>
-
-                <div class="character-count">
-                    <span id="charCount">0</span> / 500 characters
-                </div>
 
             </div>
 
-            <!-- Submit -->
+            <!-- Submit Button -->
             <button type="submit" class="submit-button">
                 Submit Application
             </button>
 
-            <p class="review-note">
-                Review your details before submitting
-            </p>
-
         </form>
 
-    </main>
+    </div>
 
-</div>
+    <script src="location.js"></script>
+    <script>
+        initCompanyLocation("Vodafone Egypt office Cairo Egypt", "Vodafone Egypt");
 
-<script>
+        const form = document.getElementById("applicationForm");
 
-    // Character Counter
-    const coverLetter = document.getElementById("coverLetter");
-    const charCount = document.getElementById("charCount");
-
-    coverLetter.addEventListener("input", function() {
-        charCount.textContent = coverLetter.value.length;
-    });
-
-
-    // CV Upload
-    const cvUpload = document.getElementById("cvUpload");
-    const fileName = document.getElementById("fileName");
-
-    cvUpload.addEventListener("change", function() {
-
-        const file = cvUpload.files[0];
-
-        if (!file) {
-            fileName.textContent = "";
-            return;
-        }
-
-        if (file.type !== "application/pdf") {
-            alert("Please upload a PDF file only.");
-            cvUpload.value = "";
-            fileName.textContent = "";
-            return;
-        }
-
-        if (file.size > 5 * 1024 * 1024) {
-            alert("File size must not exceed 5 MB.");
-            cvUpload.value = "";
-            fileName.textContent = "";
-            return;
-        }
-
-        fileName.textContent = file.name;
-
-    });
-
-
-    // Submit Application
-    document.getElementById("applicationForm")
-        .addEventListener("submit", function(event) {
-
+        form.addEventListener("submit", function(event) {
             event.preventDefault();
-
-            if (!cvUpload.files.length) {
-                alert("Please upload your CV first.");
-                return;
-            }
 
             alert("Your application has been submitted successfully!");
 
         });
-        
-
-</script>
+    </script>
 
 </body>
 </html>

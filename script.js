@@ -119,8 +119,8 @@ function companyLogo(company) {
     }
 
     return `
-        <div class="company-logo">
-            <div class="vodafone-logo"></div>
+        <div class="vodafone-logo-box">
+            <img src="vodafone-logo.svg" class="vodafone-img" alt="Vodafone">
         </div>
     `;
 }
