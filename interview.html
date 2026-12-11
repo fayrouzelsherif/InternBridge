@@ -1,0 +1,269 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternBridge - Interview Date</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lobster&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+<div class="mobile-container">
+
+    <!-- Back Button -->
+    <a href="applications.html" class="back-button">←</a>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Interview Date</h1>
+    </header>
+
+    <!-- Interview Tabs -->
+    <div class="interview-tabs">
+
+        <button class="tab-button active" data-tab="upcoming">
+            Upcoming (2)
+        </button>
+
+        <button class="tab-button" data-tab="past">
+            Past (0)
+        </button>
+
+    </div>
+
+    <!-- Upcoming Interviews -->
+    <section class="interview-list" id="upcoming">
+
+        <!-- Microsoft Interview -->
+        <div class="interview-card">
+
+            <!-- Company Header -->
+            <div class="company-header">
+
+                <div class="microsoft-logo">
+                    <div class="microsoft-grid">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+
+                <div class="company-info">
+                    <h3>Software Engineering Intern</h3>
+                    <p>Microsoft</p>
+                </div>
+
+            </div>
+
+            <!-- Interview Information -->
+            <div class="interview-info">
+
+                <div class="info-row">
+                    <span class="info-icon">▣</span>
+                    <p>Date: Sat, 12 Dec 2026</p>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-icon">◷</span>
+                    <p>Time: 10:30 AM</p>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-icon">▣</span>
+                    <p>Platform: Microsoft Teams</p>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-icon">♧</span>
+                    <p>Location: Online</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Interview Details -->
+        <div class="details-card">
+
+            <h3>Interview Details</h3>
+
+            <div class="detail-row">
+                <span>▣</span>
+                <p>Interviewer: HR Team</p>
+            </div>
+
+            <div class="detail-row">
+                <span>⌛</span>
+                <p>Duration: 30 minutes</p>
+            </div>
+
+            <div class="detail-row">
+                <span>▤</span>
+                <p>Notes: prepare your CV and portfolio</p>
+            </div>
+
+        </div>
+
+
+        <!-- Join Interview -->
+        <button class="join-button" type="button"
+            onclick="joinInterview()">
+
+            <span>▣</span>
+            Join Interview
+
+        </button>
+
+
+        <!-- Add to Calendar -->
+        <button class="calendar-button" type="button"
+            onclick="addToCalendar()">
+
+            <span>▦</span>
+            Add to Calendar
+
+        </button>
+
+    </section>
+
+
+    <!-- Past Interviews -->
+    <section class="interview-list past-list" id="past">
+
+        <div class="empty-state">
+            <span>▣</span>
+            <p>No past interviews yet.</p>
+        </div>
+
+    </section>
+
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+
+        <a href="dashboard.html" class="nav-item">
+
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+
+        </a>
+
+        <a href="company-information.html" class="nav-item">
+
+            <span class="nav-icon">⌕</span>
+            <span>Internships</span>
+
+        </a>
+
+        <a href="interview-date.html" class="nav-item active">
+
+            <span class="nav-icon">▦</span>
+            <span>Interviews</span>
+
+        </a>
+
+        <a href="cv-builder.html" class="nav-item">
+
+            <span class="nav-icon">♙</span>
+            <span>CV</span>
+
+        </a>
+
+    </nav>
+
+</div>
+
+
+<script>
+
+// Upcoming and Past Tabs
+
+const tabButtons = document.querySelectorAll(".tab-button");
+
+const upcoming = document.getElementById("upcoming");
+const past = document.getElementById("past");
+
+tabButtons.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        tabButtons.forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        this.classList.add("active");
+
+        if (this.dataset.tab === "upcoming") {
+
+            upcoming.style.display = "block";
+            past.style.display = "none";
+
+        } else {
+
+            upcoming.style.display = "none";
+            past.style.display = "block";
+
+        }
+
+    });
+
+});
+
+
+// Join Interview
+
+function joinInterview() {
+
+    alert("Your Microsoft Teams interview link has not been added yet.");
+
+}
+
+
+// Add to Calendar
+
+function addToCalendar() {
+
+    const event = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "BEGIN:VEVENT",
+        "DTSTART:20261212T083000Z",
+        "DTEND:20261212T090000Z",
+        "SUMMARY:Microsoft Software Engineering Interview",
+        "DESCRIPTION:Prepare your CV and portfolio.",
+        "LOCATION:Online - Microsoft Teams",
+        "END:VEVENT",
+        "END:VCALENDAR"
+    ].join("\r\n");
+
+    const blob = new Blob([event], {
+        type: "text/calendar"
+    });
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "Microsoft-Interview.ics";
+
+    link.click();
+
+    URL.revokeObjectURL(url);
+
+}
+
+</script>
+
+</body>
+</html>

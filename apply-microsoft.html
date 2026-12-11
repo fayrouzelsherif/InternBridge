@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternBridge - Apply for Internship</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lobster&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="mobile-container">
+
+        <!-- Back Button -->
+        <a href="companies.html" class="back-button">←</a>
+
+        <!-- Header -->
+        <header class="header">
+            <h1>InternBridge</h1>
+        </header>
+
+        <!-- Page Title -->
+        <h2 class="page-title">Apply for Internship</h2>
+
+        <!-- Company Information -->
+        <section class="company-info">
+
+            <div class="microsoft-logo">
+                <div class="microsoft-grid">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <div class="company-text">
+                <h3>Microsoft Egypt</h3>
+                <p>Software Engineering Intern</p>
+            </div>
+
+        </section>
+
+        <!-- Internship Information -->
+        <section class="info-grid">
+
+            <div class="info-item">
+                <span class="info-icon">♧</span>
+                <p>Location</p>
+                <strong>Cairo</strong>
+            </div>
+
+            <div class="info-item">
+                <span class="info-icon">▣</span>
+                <p>Duration</p>
+                <strong>3 Months</strong>
+            </div>
+
+            <div class="info-item">
+                <span class="info-icon">♙</span>
+                <p>Job Type</p>
+                <strong>Internship</strong>
+            </div>
+
+            <div class="info-item">
+                <span class="info-icon">▣</span>
+                <p>Deadline</p>
+                <strong>See posting</strong>
+            </div>
+
+        </section>
+
+        <!-- Application Form -->
+        <form class="application-form" id="applicationForm">
+
+            <h3 class="section-title">Your Application</h3>
+
+            <!-- CV Upload -->
+            <div class="form-group">
+
+                <label for="cvUpload">
+                    <span class="field-icon">♧</span>
+                    Upload CV
+                </label>
+
+                <div class="upload-box">
+
+                    <input
+                        type="file"
+                        id="cvUpload"
+                        accept=".pdf,.doc,.docx"
+                        required
+                    >
+
+                    <span class="upload-text">
+                        Choose your CV (PDF or Word)
+                    </span>
+
+                </div>
+
+            </div>
+
+            <!-- Cover Letter -->
+            <div class="form-group cover-letter-group">
+
+                <label for="coverLetter">
+                    Cover Letter
+                </label>
+
+                <textarea
+                    id="coverLetter"
+                    placeholder="Write your cover letter here..."
+                    required
+                ></textarea>
+
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="submit-button">
+                Submit Application
+            </button>
+
+        </form>
+
+    </div>
+
+    <script>
+        const form = document.getElementById("applicationForm");
+
+        form.addEventListener("submit", function(event) {
+            event.preventDefault();
+
+            alert("Your application has been submitted successfully!");
+
+        });
+    </script>
+
+</body>
+</html>

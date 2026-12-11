@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternBridge - Apply for Internship</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lobster&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="mobile-container">
+
+    <!-- Back Button -->
+    <a href="internship-details-vodafone.html" class="back-button">←</a>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>Intern Bridge</h1>
+    </header>
+
+    <!-- Page Title -->
+    <h2 class="page-title">apply for internship</h2>
+
+    <!-- Company Card -->
+    <section class="company-card">
+
+        <div class="company-main">
+
+            <div class="vodafone-logo">
+                <div class="vodafone-symbol"></div>
+            </div>
+
+            <div class="company-text">
+                <h3>Vodafone Egypt</h3>
+                <p>Data Analyst Intern</p>
+            </div>
+
+        </div>
+
+        <div class="info-grid">
+<button type="button" class="info-item location-item"
+        id="showCompanyLocation">
+
+    <span class="info-icon">♧</span>
+    <strong>Cairo, Egypt</strong>
+
+</button>
+            <div class="info-item">
+                <span class="info-icon">▣</span>
+                <strong>3 Months</strong>
+            </div>
+
+            <div class="info-item">
+                <span class="info-icon">✉</span>
+                <strong>Internship</strong>
+            </div>
+
+            <div class="info-item">
+                <span class="info-icon">▣</span>
+                <strong>Deadline<br>See posting</strong>
+            </div>
+
+        </div>
+        <div id="companyLocationResult"
+     class="company-location-result"
+     hidden>
+
+    <p id="locationStatus">Loading location...</p>
+
+    <div id="companyMap"></div>
+
+    <a id="directionsLink"
+       target="_blank"
+       rel="noopener noreferrer">
+       Get Directions →
+    </a>
+
+    <small>Map data © OpenStreetMap contributors</small>
+
+</div>
+
+    </section>
+
+    <!-- Your Application -->
+    <main class="application-content">
+
+        <h3 class="application-title">Your Application</h3>
+
+        <!-- Information Message -->
+        <div class="info-message">
+            <span class="message-icon">ⓘ</span>
+
+            <p>
+                Make a great first impression. Upload your CV
+                and add a short cover letter.
+            </p>
+        </div>
+
+        <form id="applicationForm">
+
+            <!-- Upload CV -->
+            <div class="form-group">
+
+                <label for="cvUpload">Upload CV *</label>
+
+                <div class="upload-box">
+
+                    <input
+                        type="file"
+                        id="cvUpload"
+                        accept=".pdf,application/pdf"
+                        required
+                    >
+
+                    <div class="upload-content">
+                        <span class="upload-icon">♧</span>
+
+                        <strong>Tap to upload your CV</strong>
+
+                        <small>PDF only - Maximum 5 MB</small>
+
+                        <span id="fileName"></span>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Cover Letter -->
+            <div class="form-group cover-group">
+
+                <label for="coverLetter">
+                    Cover Letter <span>(Optional)</span>
+                </label>
+
+                <textarea
+                    id="coverLetter"
+                    maxlength="500"
+                    placeholder="Tell Vodafone why you're a great fit..."
+                ></textarea>
+
+                <div class="character-count">
+                    <span id="charCount">0</span> / 500 characters
+                </div>
+
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="submit-button">
+                Submit Application
+            </button>
+
+            <p class="review-note">
+                Review your details before submitting
+            </p>
+
+        </form>
+
+    </main>
+
+</div>
+
+<script>
+
+    // Character Counter
+    const coverLetter = document.getElementById("coverLetter");
+    const charCount = document.getElementById("charCount");
+
+    coverLetter.addEventListener("input", function() {
+        charCount.textContent = coverLetter.value.length;
+    });
+
+
+    // CV Upload
+    const cvUpload = document.getElementById("cvUpload");
+    const fileName = document.getElementById("fileName");
+
+    cvUpload.addEventListener("change", function() {
+
+        const file = cvUpload.files[0];
+
+        if (!file) {
+            fileName.textContent = "";
+            return;
+        }
+
+        if (file.type !== "application/pdf") {
+            alert("Please upload a PDF file only.");
+            cvUpload.value = "";
+            fileName.textContent = "";
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert("File size must not exceed 5 MB.");
+            cvUpload.value = "";
+            fileName.textContent = "";
+            return;
+        }
+
+        fileName.textContent = file.name;
+
+    });
+
+
+    // Submit Application
+    document.getElementById("applicationForm")
+        .addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            if (!cvUpload.files.length) {
+                alert("Please upload your CV first.");
+                return;
+            }
+
+            alert("Your application has been submitted successfully!");
+
+        });
+        
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternBridge - My Applications</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lobster&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+<div class="mobile-container">
+
+    <!-- Back Button -->
+    <a href="dashboard.html" class="back-button">←</a>
+
+    <!-- Header -->
+    <header class="header">
+        <h1>InternBridge</h1>
+    </header>
+
+    <!-- Page Title -->
+    <div class="page-heading">
+
+        <h2>
+            <span class="heading-icon">▤</span>
+            My Applications
+        </h2>
+
+        <p>Track the status of your internship applications</p>
+
+    </div>
+
+    <!-- Filter Buttons -->
+    <div class="filter-buttons">
+
+        <button class="filter-btn active" data-filter="all">
+            All
+        </button>
+
+        <button class="filter-btn" data-filter="pending">
+            Pending
+        </button>
+
+        <button class="filter-btn" data-filter="accepted">
+            Accepted
+        </button>
+
+        <button class="filter-btn" data-filter="rejected">
+            Rejected
+        </button>
+
+    </div>
+
+    <!-- Applications List -->
+    <section class="applications-list">
+
+        <!-- Microsoft Application -->
+        <a href="interview.html"
+           class="application-card"
+           data-status="accepted">
+
+            <div class="company-logo microsoft-logo">
+
+                <div class="microsoft-grid">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+
+            </div>
+
+            <div class="application-info">
+
+                <h3>Software Engineering Intern</h3>
+
+                <p>Applied on: 12 Nov 2026</p>
+
+            </div>
+
+            <div class="application-status accepted">
+                Accepted
+            </div>
+
+            <span class="card-arrow">›</span>
+
+        </a>
+
+
+        
+
+            <div class="company-logo vodafone-logo">
+
+                <div class="vodafone-symbol"></div>
+
+            </div>
+
+            <div class="application-info">
+
+                <h3>Data analyst Intern</h3>
+
+                <p>Applied on: 2 Nov 2026</p>
+
+            </div>
+
+            <div class="application-status rejected">
+                Rejected
+            </div>
+
+            <span class="card-arrow">›</span>
+
+        </a>
+
+    </section>
+
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+
+        <a href="dashboard.html" class="nav-item">
+
+            <span class="nav-icon">⌂</span>
+            <span>Home</span>
+
+        </a>
+
+        <a href="companies.html" class="nav-item">
+
+            <span class="nav-icon">⌕</span>
+            <span>Internships</span>
+
+        </a>
+
+        <a href="applications.html" class="nav-item active">
+
+            <span class="nav-icon">▤</span>
+            <span>Applications</span>
+
+        </a>
+
+        <a href="cv-builder.html" class="nav-item">
+
+            <span class="nav-icon">♙</span>
+            <span>CV</span>
+
+        </a>
+
+    </nav>
+
+</div>
+
+
+<!-- Filter Function -->
+<script>
+
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+const applicationCards =
+document.querySelectorAll(".application-card");
+
+filterButtons.forEach(button => {
+
+    button.addEventListener("click", function() {
+
+        // Remove active class
+        filterButtons.forEach(btn =>
+            btn.classList.remove("active")
+        );
+
+        // Add active class
+        this.classList.add("active");
+
+        const filter = this.dataset.filter;
+
+        applicationCards.forEach(card => {
+
+            if (filter === "all" ||
+                card.dataset.status === filter) {
+
+                card.style.display = "flex";
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

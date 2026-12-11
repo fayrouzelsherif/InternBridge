@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>InternBridge - Company Information</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Lobster&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="mobile-container">
+
+        <!-- Back Button -->
+        <a href="user-type.html" class="back-button">←</a>
+
+        <!-- Header -->
+        <header class="header">
+            <h1>InternBridge</h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <h2>Company Information</h2>
+
+            <p class="description">
+                Add or select a company<br>
+                to explore its internship opportunities
+            </p>
+
+            <!-- Search Bar -->
+            <div class="search-box">
+
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    placeholder="Search company name..."
+                    id="companySearch"
+                >
+
+            </div>
+
+            <!-- Company Options -->
+            <div class="company-options">
+
+                <!-- Microsoft -->
+                <a href="internship-details-microsoft.html" class="company-card">
+
+                    <div class="company-logo microsoft-logo">
+                        <span class="microsoft-grid">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                    </div>
+
+                    <span class="company-name">Microsoft</span>
+
+                    <span class="company-arrow">›</span>
+
+                </a>
+
+                <!-- Vodafone -->
+                <a href="internship-details-vodafone.html" class="company-card">
+
+                    <div class="company-logo vodafone-logo">
+                        <span class="vodafone-symbol">◉</span>
+                    </div>
+
+                    <span class="company-name">Vodafone</span>
+
+                    <span class="company-arrow">›</span>
+
+                </a>
+
+            </div>
+
+        </main>
+
+        <!-- Decorative Bottom Shape -->
+        <div class="bottom-decoration"></div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+
+            <a href="index.html" class="nav-item active">
+                <span class="nav-icon">⌂</span>
+                <span>Home</span>
+            </a>
+
+            <a href="internships.html" class="nav-item">
+                <span class="nav-icon">⌕</span>
+                <span>Internships</span>
+            </a>
+
+            <a href="applications.html" class="nav-item">
+                <span class="nav-icon">▤</span>
+                <span>Applications</span>
+            </a>
+
+            <a href="cv.html" class="nav-item">
+                <span class="nav-icon">♙</span>
+                <span>CV</span>
+            </a>
+
+        </nav>
+
+    </div>
+
+    <!-- Search Function -->
+    <script>
+        const searchInput = document.getElementById("companySearch");
+        const companyCards = document.querySelectorAll(".company-card");
+
+        searchInput.addEventListener("input", function () {
+
+            const searchValue = this.value.toLowerCase();
+
+            companyCards.forEach(function (card) {
+
+                const companyName = card.querySelector(
+                    ".company-name"
+                ).textContent.toLowerCase();
+
+                card.style.display = companyName.includes(searchValue)
+                    ? "flex"
+                    : "none";
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>
