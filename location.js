@@ -1,5 +1,5 @@
 // location.js - live company location (OpenStreetMap Nominatim) + Google Maps directions
-// Usage: initCompanyLocation("Microsoft Egypt office Cairo Egypt", "Microsoft Egypt");
+// Usage: initCompanyLocation("Microsoft Egypt", "Microsoft Egypt");
 async function initCompanyLocation(query, companyName) {
     const status = document.getElementById("locationStatus");
     const mapBox = document.getElementById("companyMap");
